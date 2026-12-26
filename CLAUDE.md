@@ -11,7 +11,7 @@ holds the rules it follows, summarised under "Project rules" so a session with o
 ## Run, build, test
 - Open it: serve the folder (any static server) or use GitHub Pages; installs from the browser menu.
 - Check a change: `node "D:\My Documents\rpret\GitHub\claude\kit\mobile\tools\app-check.js" .` (phone screen, slowed
-  CPU, every tab, offline, touch targets, names, small text). Before a push: add `--gate` and `--fixtures claude/fixtures`.
+  CPU, every tab, offline, touch targets, names, small text). After a change to the plan: `node claude/check-plan.js`. Before a push: add `--gate` and `--fixtures claude/fixtures`.
 - Updates reach people on their next open (network-first `sw.js`), so every push is a release.
 
 ## Version

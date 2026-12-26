@@ -49,22 +49,22 @@ label{display:block;font-size:13px;font-weight:700;color:var(--mu)}label input,l
 .ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.ring b{font:600 42px/1.1 var(--fd)}
 .row{display:flex;align-items:center;gap:10px;min-height:48px;border-top:1px solid var(--bd)}.row:first-child{border-top:0}.row span{flex:1}.row b{font:600 16px/1.2 var(--fd)}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
-.day{background:var(--fld);border:2px solid transparent;border-radius:12px;padding:6px 2px;text-align:center;font-size:12px;color:var(--mu)}.day b{display:block;font:600 14px/1.3 var(--fd);color:var(--tx)}.day.now{border-color:var(--pt)}.day.past{background:none;border-color:var(--bd)}
+.day{white-space:pre-line;background:var(--fld);border:2px solid transparent;border-radius:12px;padding:6px 2px;text-align:center;font-size:12px;color:var(--mu)}.day b{display:block;font:600 14px/1.3 var(--fd);color:var(--tx)}.day.now{border-color:var(--pt)}.day.past{background:none;border-color:var(--bd)}
 .seg{display:flex;gap:8px}.seg button{flex:1;background:var(--fld);color:var(--tx);box-shadow:none}.seg button.on{background:#2f6b1f;color:#fff}.sec{font-size:13px;font-weight:700;color:var(--mu);margin:12px 0 4px}
-.set{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.set label{display:flex;flex-direction:column;justify-content:space-between}
 details summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:600 18px/1.2 var(--fd);color:var(--pt)}
 ul{margin:0;padding-left:20px}li{margin:6px 0}
 #toast{position:fixed;z-index:9;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);background:var(--tst);color:#fff;border-radius:18px;padding:8px 8px 8px 16px;font-weight:600;transition:transform .22s,opacity .18s}#toast.on{transform:translate(-50%,0);opacity:1;pointer-events:auto}#toast button{background:none;box-shadow:none;color:#ffb020}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<header class="top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4a8c2a"/><circle cx="16" cy="16" r="12.2" fill="#e6f4d8"/><circle cx="16" cy="16" r="10.6" fill="#8fce5a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#e6f4d8" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#e6f4d8"/></svg><span class="jz">Little Jar</span><span class="ver">v0.2.1</span>
+<header class="top"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#4a8c2a"/><circle cx="16" cy="16" r="12.2" fill="#e6f4d8"/><circle cx="16" cy="16" r="10.6" fill="#8fce5a"/><path d="M16 6v20M6 16h20M8.6 8.6l14.8 14.8M23.4 8.6 8.6 23.4" stroke="#e6f4d8" stroke-width="1.7" stroke-linecap="round"/><circle cx="16" cy="16" r="2.2" fill="#e6f4d8"/></svg><span class="jz">Little Jar</span><span class="ver">v0.3.0</span>
 <button id="theme" aria-label="Switch day or night"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button></header>
 <main>
 <div class="wide hello"><h1 id="hi"></h1><span class="pill" id="dayno"></span></div>
 <section class="wide hero" aria-label="Today"><span id="heroCap"></span><b class="big" id="left"></b><div class="bar"><i id="todayBar"></i></div><span id="split"></span></section>
 <section class="card"><h2>Log some</h2><div class="btns"><button data-g="10">0.10g</button><button data-g="15">0.15g</button><button data-g="25">0.25g</button></div>
 <form class="line" id="other"><input id="amt" type="number" min="0.01" max="10" step="0.01" inputmode="decimal" placeholder="Other grams" aria-label="Other amount in grams" required><button class="g">Log it</button></form>
-<div class="line"><button class="p" id="slow">I took a slow one</button></div>
+<div class="line"><button class="p" data-ed="Gummy bite">Gummy bite</button><button class="p" data-ed="Chocolate">Chocolate</button></div>
 <p class="mu" id="edNote" style="margin:10px 0 0"></p></section>
 <section class="card"><h2>Timer</h2><div class="ring"><svg viewBox="0 0 190 190" aria-hidden="true"><circle cx="95" cy="95" r="85"/><circle id="arc" cx="95" cy="95" r="85"/></svg><div><b id="clock"></b><span class="mu" id="tcap"></span></div></div>
 <p id="tmsg" role="status" style="text-align:center"></p>
@@ -72,62 +72,103 @@ ul{margin:0;padding-left:20px}li{margin:6px 0}
 <div class="line" id="trun"><button class="g" id="tstop">Stop timer</button></div></section>
 <section class="card"><h2>Today's log</h2><div id="log"></div></section>
 <section class="card"><h2>The jar</h2><p><b id="jar" style="font:600 28px/1.1 var(--fd)"></b></p><div class="bar"><i id="jarBar"></i></div><p class="mu" id="jarNote" style="margin:10px 0 0"></p></section>
-<section class="card wide"><h2>14-day plan</h2><div class="days" id="days"></div><p class="mu" id="planNote" style="margin:12px 0"></p><button class="g" id="hold">Rough day? Hold this amount 2 more days</button></section>
+<section class="card wide"><h2>14-day plan</h2><div class="days" id="days"></div><p class="mu" id="planNote" style="margin:12px 0"></p><button class="g" id="hold">Rough day? Hold this amount 2 more days</button><div id="offRow"><label>Change a day<select id="offDay"></select></label><div class="line"><button class="g" id="offBtn"></button></div></div></section>
 <section class="card wide"><details><summary>Settings</summary><div class="set">
-<label>Plan<select id="plan"><option value="gentle">Gentle (about 17g)</option><option value="strict">Fits 14g</option></select></label>
+<label>Plan<select id="plan"><option value="gentle">Gentle (about 17g)</option><option value="strict">Fits 14g</option><option value="pay">Every paycheck</option></select></label>
 <label>Look<select id="look"><option value="system">Auto</option><option value="daynight">Day/Night</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-<label>Day 1<input type="date" id="start" required></label>
-<label>Grams in total<input type="number" id="total" min="1" max="500" step="0.1" inputmode="decimal"></label>
-<label>Evening starts<input type="time" id="eve" required></label></div>
-<p class="mu" style="margin:12px 0">Picked up more? Add it to the total. A new day starts at 4 am, so a late night counts as the same evening. Everything is saved only on this device. The chime may stay quiet if the phone is locked or the app is in the background.</p><div id="hapt"></div><h2 style="margin-top:16px">Backup</h2><p class="mu" id="bkNote"></p><div class="line"><button id="share">Share a backup</button><button class="g" id="down">Download</button></div><div class="line"><button class="g" id="restore">Restore a backup</button><input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden></div><button class="x" id="reset" style="margin-top:12px">Clear everything</button></details></section>
-<section class="card wide"><details><summary>If it feels rough</summary><ul><li>Irritability, poor sleep and extra anxiety are common with less. They usually peak in the first week, then ease.</li><li>Hold the current amount for a couple of days. That still counts as progress.</li><li>With slow ones, stick to your usual amount and give it at least 2 to 3 hours before taking more.</li><li>If your mood drops hard or the anxiety gets unmanageable, contact your doctor promptly. If you feel unsafe, call or text 988 (US).</li></ul></details></section>
+<label><span id="startCap"></span><input type="date" id="start" required></label>
+<label><span id="totalCap"></span><input type="number" id="total" min="1" max="500" step="0.1" inputmode="decimal"></label>
+<label><span id="eveCap"></span><input type="time" id="eve" required></label>
+<label class="pay">Work starts<input type="time" id="w0" required></label>
+<label class="pay">Work ends<input type="time" id="w1" required></label>
+<label class="pay">Grams before work<input type="number" id="am" min="0" max="10" step="0.05" inputmode="decimal"></label></div>
+<p class="mu pay" style="margin:12px 0 0">Any payday works, past or coming: the plan starts over every 14 days. Weekends and US federal holidays count as days off.</p>
+<p class="mu" style="margin:12px 0"><span id="more">Picked up more? Add it to the total. </span>A new day starts at 4 am, so a late night counts as the same evening. Everything is saved only on this device. The chime may stay quiet if the phone is locked or the app is in the background.</p><div id="hapt"></div><h2 style="margin-top:16px">Backup</h2><p class="mu" id="bkNote"></p><div class="line"><button id="share">Share a backup</button><button class="g" id="down">Download</button></div><div class="line"><button class="g" id="restore">Restore a backup</button><input type="file" id="file" accept=".txt,.json,text/plain,application/json" hidden></div><button class="x" id="reset" style="margin-top:12px">Clear everything</button></details></section>
+<section class="card wide"><details><summary>If it feels rough</summary><ul><li>Irritability, poor sleep and extra anxiety are common with less. They usually peak in the first week, then ease.</li><li>Hold the current amount for a couple of days. That still counts as progress.</li><li>With gummies or chocolate, stick to your usual amount and give it 4 hours before taking more: that is how long the full effect can take.</li><li>If your mood drops hard or the anxiety gets unmanageable, contact your doctor promptly. If you feel unsafe, call or text 988 (US).</li></ul></details></section>
 </main><div id="toast" role="status"><span></span><button>Undo</button></div>
 <script src="guard.js"></script>
 <script src="feedback.js"></script>
 <script>
-Guard.version='0.2.1';
+Guard.version='0.3.0';
 // Amounts are whole hundredths of a gram, so sums never pick up rounding dust
 const KEY='little-jar-v1',$=i=>document.getElementById(i),MIN=60000;
 const PLANS={gentle:[[3,175],[4,125],[7,100]],strict:[[3,150],[4,100],[7,75]]};
+// Every paycheck: how much each kind of day weighs; a normal two weeks adds up to 14g
+const WORK=75,PAYDAY=125,OFF=150;
 const g=c=>(c/100).toFixed(2)+'g',pad=n=>String(n).padStart(2,'0');
 // The calendar day a moment belongs to; days roll over at 4 am
 function dayOf(t){const d=new Date(t);d.setHours(d.getHours()-4);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
 // One function per change of the saved format; v is how many have run
-const MIGRATIONS=[];
-const fresh=()=>({v:MIGRATIONS.length,plan:'gentle',start:dayOf(Date.now()),total:1400,eve:'18:00',holds:[],log:[],timer:null,theme:'system',lastBk:0});
+const MIGRATIONS=[
+ // 1: the paycheck plan: changed days, work hours and the share for before work
+ d=>{d.offs={};d.work=['08:00','17:00'];d.am=30}];
+const fresh=()=>({v:MIGRATIONS.length,plan:'gentle',start:dayOf(Date.now()),total:1400,eve:'18:00',holds:[],offs:{},work:['08:00','17:00'],am:30,log:[],timer:null,theme:'system',lastBk:0});
 let S;
 // Reads saved data; anything unreadable is set aside rather than overwritten
 function load(){const raw=localStorage.getItem(KEY);S=fresh();if(raw)try{const d=JSON.parse(raw);for(let n=d.v||0;n<MIGRATIONS.length;n++)MIGRATIONS[n](d);Object.assign(S,d,{v:MIGRATIONS.length})}catch(e){localStorage.setItem(KEY+'-unreadable',raw)}}
 function save(){if(Guard.save(KEY,JSON.stringify(S)))Guard.keep();else toast('Could not save on this device');draw()}
-// Day number since the start, counted from 0
-const dayIndex=()=>Math.round((Date.parse(dayOf(Date.now()))-Date.parse(S.start))/864e5);
+const pay=()=>S.plan==='pay';
+const addDays=(ds,n)=>new Date(Date.parse(ds)+n*864e5).toISOString().slice(0,10);
+// Day number since the start, counted from 0; the paycheck plan starts over every 14 days
+function dayIndex(){const n=Math.round((Date.parse(dayOf(Date.now()))-Date.parse(S.start))/864e5);return pay()?(n%14+14)%14:n}
+// The date of day 1 of the two weeks shown
+const startDay=()=>pay()?addDays(dayOf(Date.now()),-dayIndex()):S.start;
+// US federal holidays; one on a Saturday is taken on Friday, one on a Sunday on Monday
+function holiday(ds){const wd=x=>new Date(x+'T00:00Z').getUTCDay(),fixed=x=>['01-01','06-19','07-04','11-11','12-25'].includes(x.slice(5));
+ const w=wd(ds),m=+ds.slice(5,7),n=Math.ceil(+ds.slice(8)/7);
+ return fixed(ds)||w===5&&fixed(addDays(ds,1))||w===1&&(fixed(addDays(ds,-1))||(m===1||m===2)&&n===3||m===5&&+ds.slice(8)>24||m===9&&n===1||m===10&&n===2)||w===4&&m===11&&n===4}
+// A day off: one changed by hand, else a weekend or a holiday
+const isOff=ds=>ds in S.offs?S.offs[ds]:[0,6].includes(new Date(ds+'T00:00Z').getUTCDay())||holiday(ds);
+const dayName=ds=>new Date(ds+'T12:00').toLocaleDateString([],{weekday:'long',month:'short',day:'numeric'});
+// The usual amount of each day of this paycheck, scaled so they add up to the grams per paycheck
+function usual(){const w=[...Array(14).keys()].map(k=>Math.max(isOff(addDays(startDay(),k))?OFF:WORK,k?0:PAYDAY)),W=w.reduce((a,c)=>a+c,0);return w.map(c=>S.total*c/W)}
+// The amounts of this paycheck. Going over is spread over the days left; what's saved stays in the jar
+function payDays(){const i=dayIndex(),u=usual(),used=u.map((c,k)=>sum(on(addDays(startDay(),k))));
+ const share=(jar,from)=>{const f=Math.min(1,Math.max(0,jar)/u.slice(from).reduce((a,c)=>a+c,0));return u.map(c=>Math.floor(c*f+1e-6))};
+ const jar=S.total-used.slice(0,i).reduce((a,c)=>a+c,0),now=share(jar,i)[i],later=share(jar-Math.max(now,used[i]),i+1);
+ return u.map((c,k)=>k<i?used[k]:k===i?now:later[k])}
+// The day the jar runs empty when these amounts are used from today on, or null when it lasts
+function runsOut(jar,amounts,i){for(let k=i;k<14;k++){jar-=amounts[k];if(jar<-.5)return addDays(startDay(),k)}return null}
 // The 14 daily amounts; each hold repeats that day's amount twice and pushes the rest later
-function budgets(){let a=PLANS[S.plan].flatMap(([n,c])=>Array(n).fill(c));for(const h of S.holds)a.splice(h+1,0,a[h],a[h]);return a.slice(0,14)}
+function budgets(){if(pay())return payDays();let a=PLANS[S.plan].flatMap(([n,c])=>Array(n).fill(c));for(const h of S.holds)a.splice(h+1,0,a[h],a[h]);return a.slice(0,14)}
 const sum=l=>l.reduce((n,e)=>n+e.c,0),on=day=>S.log.filter(e=>dayOf(e.t)===day);
 const time=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
 const clamp=n=>Math.max(0,Math.min(100,n));
-// Evening runs from the chosen time until the 4 am rollover
-function isEvening(){const d=new Date(),[h,m]=S.eve.split(':').map(Number);return d.getHours()<4||d.getHours()*60+d.getMinutes()>=h*60+m}
+// Part of the day: 'day' or 'eve', and on a work day of the paycheck plan 'pre', 'work' or 'eve'. The evening lasts until the 4 am rollover
+function phase(){const d=new Date(),now=pad(d.getHours())+':'+pad(d.getMinutes()),wk=pay()&&!isOff(dayOf(Date.now()));
+ if(d.getHours()<4||now>=(wk?S.work[1]:S.eve))return'eve';return!wk?'day':now<S.work[0]?'pre':'work'}
+const clock=hm=>time(new Date('2026-01-01T'+hm).getTime());
 function draw(){
  const hr=new Date().getHours(),dark=S.theme==='dark'||S.theme==='daynight'&&(hr>=18||hr<6)||S.theme==='system'&&matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=dark?'dark':'light';document.querySelector('meta[name=theme-color]').content=dark?'#1d2718':'#ffffff';
- const i=dayIndex(),b=budgets(),cap=b[Math.max(0,Math.min(13,i))],today=on(dayOf(Date.now())),used=sum(today),left=cap-used,h=new Date().getHours(),eve=isEvening();
+ const i=dayIndex(),b=budgets(),cap=b[Math.max(0,Math.min(13,i))],today=on(dayOf(Date.now())),used=sum(today),left=cap-used,h=new Date().getHours(),ph=phase(),eve=ph==='eve',ps=startDay();
  $('hi').textContent=h<4||h>=17?'Good evening':h<12?'Good morning':'Good afternoon';
  $('dayno').textContent=i<0?'Starts soon':i>13?'Plan finished':'Day '+(i+1)+' of 14';
  $('heroCap').textContent=left>=0?'Left for today':'Over today\u2019s amount by';$('left').textContent=g(Math.abs(left));
- $('todayBar').style.width=clamp(used/cap*100)+'%';
+ $('todayBar').style.width=clamp(cap?used/cap*100:100)+'%';
  const dayPart=Math.round(cap*.4)-used;
- $('split').textContent=left<0?'It happens. Tomorrow starts fresh, no need to make it up.':eve?'Used '+g(used)+' of '+g(cap)+'. This is your evening share.':dayPart>0?g(dayPart)+' for daytime, '+g(cap-Math.round(cap*.4))+' saved for the evening':'Daytime share is used. The remaining '+g(left)+' is for the evening.';
- $('log').replaceChildren(...(today.length?today.slice().reverse().map(e=>{const r=document.createElement('div');r.className='row';const s=document.createElement('span'),v=document.createElement('b'),x=document.createElement('button');s.textContent=time(e.t);v.textContent=e.ed?'Slow one':g(e.c);x.className='x';x.textContent='Remove';x.setAttribute('aria-label','Remove '+v.textContent+' at '+s.textContent);x.onclick=()=>remove(e);r.append(s,v,x);return r}):[Object.assign(document.createElement('p'),{className:'mu',textContent:'Nothing yet today.'})]));
- const rest=S.total-sum(S.log);$('jar').textContent=rest>=0?g(rest)+' left':g(-rest)+' more logged than the jar held';$('jarBar').style.width=clamp(rest/S.total*100)+'%';
+ const am=Math.max(0,Math.min(cap,S.am)-used);
+ $('split').textContent=left<0?pay()?'It happens. The days left get a little smaller to cover it.':'It happens. Tomorrow starts fresh, no need to make it up.':ph==='pre'?(am?g(am)+' for before work, ':'The share for before work is used. ')+g(left-am)+' saved for after '+clock(S.work[1]):ph==='work'?'At work. '+g(left)+' is waiting for after '+clock(S.work[1])+'.':eve?'Used '+g(used)+' of '+g(cap)+'. This is your evening share.':dayPart>0?g(dayPart)+' for daytime, '+g(cap-Math.round(cap*.4))+' saved for the evening':'Daytime share is used. The remaining '+g(left)+' is for the evening.';
+ $('log').replaceChildren(...(today.length?today.slice().reverse().map(e=>{const r=document.createElement('div');r.className='row';const s=document.createElement('span'),v=document.createElement('b'),x=document.createElement('button');s.textContent=time(e.t);v.textContent=e.ed?e.n||'Slow one':g(e.c);x.className='x';x.textContent='Remove';x.setAttribute('aria-label','Remove '+v.textContent+' at '+s.textContent);x.onclick=()=>remove(e);r.append(s,v,x);return r}):[Object.assign(document.createElement('p'),{className:'mu',textContent:'Nothing yet today.'})]));
+ const rest=S.total-sum(pay()?S.log.filter(e=>dayOf(e.t)>=ps):S.log);$('jar').textContent=rest>=0?g(rest)+' left':g(-rest)+' more logged than the jar held';$('jarBar').style.width=clamp(rest/S.total*100)+'%';
  const need=b.reduce((n,c,k)=>n+(k<i?0:k===i?Math.max(0,left):c),0),short=need-rest;
- $('jarNote').textContent=i>13?'The two weeks are done.':short>0?'The rest of the plan needs '+g(need)+', so expect to need about '+g(short)+' more.':'Enough for the rest of the plan, with '+g(-short)+' to spare.';
- $('days').replaceChildren(...b.map((c,k)=>{const d=document.createElement('div'),v=document.createElement('b'),dt=new Date(S.start+'T12:00');dt.setDate(dt.getDate()+k);const ds=dt.getFullYear()+'-'+pad(dt.getMonth()+1)+'-'+pad(dt.getDate());d.className='day'+(k===i?' now':k<i?' past':'');v.textContent=(( k<i?sum(on(ds)):c)/100).toFixed(2);d.append('Day '+(k+1),v);return d}));
- $('planNote').textContent='Grams per day. Past days show what you used. The whole plan adds up to '+g(b.reduce((n,c)=>n+c,0))+'.';
- $('hold').hidden=i<0||i>12||b[i+1]===b[i]&&b[i+2]===b[i]||i===12&&b[13]===b[12];
+ // At the pace so far (from day 3 on), would the paycheck jar last?
+ const u=pay()?usual():null,was=u&&i>1?b.slice(0,i).reduce((n,c)=>n+c,0)/u.slice(0,i).reduce((n,c)=>n+c,0):1;
+ const out=i<0||i>13?null:runsOut(rest,b.map((c,k)=>k===i?Math.max(0,left):u?u[k]*Math.max(1,was):c),i);
+ $('jarNote').textContent=pay()?rest<=0?'The jar is empty. Next payday is '+dayName(addDays(ps,14))+'.':was>1&&out?'At the pace so far it runs out on '+dayName(out)+'. The amounts below last until payday, '+dayName(addDays(ps,14))+'.':'On track for payday, '+dayName(addDays(ps,14))+(short<=-5?', with '+g(-short)+' to spare.':'.'):i>13?'The two weeks are done.':short>0?'The rest of the plan needs '+g(need)+', so expect to need about '+g(short)+' more.'+(out?' It runs out on '+dayName(out)+'.':''):'Enough for the rest of the plan, with '+g(-short)+' to spare.';
+ $('days').replaceChildren(...b.map((c,k)=>{const d=document.createElement('div'),v=document.createElement('b'),ds=addDays(ps,k);d.className='day'+(k===i?' now':k<i?' past':'');v.textContent=(( k<i?sum(on(ds)):c)/100).toFixed(2);d.append(pay()?new Date(ds+'T12:00').toLocaleDateString([],{weekday:'short'})+'\n'+ +ds.slice(8):'Day '+(k+1),v);return d}));
+ $('planNote').textContent=pay()?'Grams per day. Past days show what you used. Days off get more, payday a little extra. Go over, and the days left shrink to fit.':'Grams per day. Past days show what you used. The whole plan adds up to '+g(b.reduce((n,c)=>n+c,0))+'.';
+ $('hold').hidden=pay()||i<0||i>12||b[i+1]===b[i]&&b[i+2]===b[i]||i===12&&b[13]===b[12];
+ $('offRow').hidden=!pay();$('more').hidden=pay();document.querySelectorAll('.pay').forEach(x=>x.hidden=!pay());
+ if(pay()){const sel=$('offDay'),was=sel.value,ds=b.map((c,k)=>addDays(ps,k)).slice(i);if(document.activeElement!==sel){sel.replaceChildren(...ds.map(d=>new Option(dayName(d)+(isOff(d)?' (off)':' (work)'),d)));sel.value=ds.includes(was)?was:ds[0]}offLabel()}
+ put('startCap',pay()?'A payday':'Day 1');put('totalCap',pay()?'Grams per paycheck':'Grams in total');put('eveCap',pay()?'Evening starts (days off)':'Evening starts');
+ for(const[k,v]of[['w0',S.work[0]],['w1',S.work[1]],['am',S.am/100]])if(document.activeElement!==$(k))$(k).value=v;
  for(const k of ['plan','start','eve'])if(document.activeElement!==$(k))$(k).value=S[k];$('look').value=S.theme;put('bkNote',S.lastBk?'Last backup: '+new Date(S.lastBk).toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'}):'No backup yet.');if(document.activeElement!==$('total'))$('total').value=S.total/100;
  tick()}
+// The button under the day list says what it will do to the chosen day
+const offLabel=()=>put('offBtn',isOff($('offDay').value)?'Make it a work day':'Make it a day off');
 // ---- Logging ----
-function add(c,ed){const e={t:Date.now(),c,ed:!!ed},old=S.timer;S.log.push(e);if(!ed)startTimer(15,'wait');save();toast(ed?'Logged a slow one. No more for at least 2 to 3 hours.':'Logged '+g(c)+'. Jar away, 15 minutes.',()=>{S.log=S.log.filter(x=>x!==e&&x.t!==e.t);if(!ed)S.timer=old;save()})}
+// ed is the name of something eaten: it takes no grams from the jar
+function add(c,ed){const e={t:Date.now(),c,ed:!!ed,...(ed&&{n:ed})},old=S.timer;S.log.push(e);if(!ed)startTimer(15,'wait');save();toast(ed?'Logged: '+ed+'. Give it 4 hours before more.':'Logged '+g(c)+'. Jar away, 15 minutes.',()=>{S.log=S.log.filter(x=>x!==e&&x.t!==e.t);if(!ed)S.timer=old;save()})}
 function remove(e){S.log=S.log.filter(x=>x!==e);save();toast('Removed',()=>{S.log.push(e);S.log.sort((a,b)=>a.t-b.t);save()})}
 let tt;function toast(m,undo){Feedback.fromToast(m);const t=$('toast');t.firstChild.textContent=m;const b=t.lastChild;b.hidden=!undo;b.onclick=()=>{t.classList.remove('on');undo()};t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),6000)}
 // ---- Timer: stores its end time, so a refresh or a sleeping tab cannot throw it off ----
@@ -135,7 +176,7 @@ let ac;function startTimer(m,kind){try{ac=ac||new (window.AudioContext||window.w
 // Three soft notes when the time is up
 function chime(){if(ac)[523,659,784].forEach((f,k)=>{const o=ac.createOscillator(),v=ac.createGain(),t=ac.currentTime+k*.22;o.frequency.value=f;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.18,t+.03);v.gain.exponentialRampToValueAtTime(.001,t+.7);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+.75)})}
 const put=(i,v)=>{if($(i).textContent!==v)$(i).textContent=v};
-let lastDay,lastEve,lastHr;
+let lastDay,lastPh,lastHr;
 function tick(){
  const T=S.timer,ms=T?Math.max(0,T.end-Date.now()):0,run=ms>0;
  if(T&&!run&&!T.rang){T.rang=true;Guard.save(KEY,JSON.stringify(S));chime();Feedback.hap('success')}
@@ -144,15 +185,19 @@ function tick(){
  $('arc').style.strokeDashoffset=run?534.1*(1-ms/T.len):T?0:534.1;$('arc').style.visibility=T?'visible':'hidden';
  put('tmsg',run?T.kind==='bored'?'Do something with your hands, then decide.':'Jar away. See how you feel when it rings.':T?T.kind==='bored'?'Still want it? A planned portion is fine. If not, nice.':'Time\u2019s up. If you feel okay, you can leave it there.':'Starts by itself when you log some.');
  $('tstart').hidden=run;$('trun').hidden=!run;document.title=run?c+' Little Jar':T&&document.hidden?'Time\u2019s up - Little Jar':'Little Jar';
- const ed=S.log.filter(e=>e.ed).pop(),w=ed?ed.t+180*MIN-Date.now():0;
- put('edNote',w>0?'Slow one at '+time(ed.t)+'. Wait until '+time(ed.t+180*MIN)+' before any more.':'Slow one made from this jar? Log its grams under Other when you make it.');
- const d=dayOf(Date.now()),v=isEvening(),hr=new Date().getHours();if(lastDay!==undefined&&(d!==lastDay||v!==lastEve||hr!==lastHr)){lastDay=d;lastEve=v;lastHr=hr;draw()}lastDay=d;lastEve=v;lastHr=hr}
+ const ed=S.log.filter(e=>e.ed).pop(),w=ed?ed.t+240*MIN-Date.now():0;
+ put('edNote',w>0?(ed.n||'Slow one')+' at '+time(ed.t)+'. It can keep building until '+time(ed.t+240*MIN)+', so wait until then before eating more.':'Gummies and chocolate take no grams from the jar. Made some from it? Log the grams under Other.');
+ const d=dayOf(Date.now()),v=phase(),hr=new Date().getHours();if(lastDay!==undefined&&(d!==lastDay||v!==lastPh||hr!==lastHr)){lastDay=d;lastPh=v;lastHr=hr;draw()}lastDay=d;lastPh=v;lastHr=hr}
 // ---- Buttons ----
 document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>add(+b.dataset.g));
 $('other').onsubmit=e=>{e.preventDefault();const c=Math.round(parseFloat($('amt').value)*100);if(c>0){$('amt').value='';add(c)}};
-$('slow').onclick=()=>add(0,true);
+document.querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>add(0,b.dataset.ed));
 $('t15').onclick=()=>{startTimer(15,'wait');save()};$('t20').onclick=()=>{startTimer(20,'bored');save()};$('tstop').onclick=()=>{S.timer=null;save()};
 $('hold').onclick=()=>{const i=dayIndex();S.holds.push(i);save();toast('Holding for 2 more days',()=>{S.holds.pop();save()})};
+$('offDay').onchange=offLabel;
+$('offBtn').onclick=()=>{const d=$('offDay').value,old={...S.offs};S.offs[d]=!isOff(d);save();toast(dayName(d)+(S.offs[d]?' is a day off':' is a work day'),()=>{S.offs=old;save()})};
+for(const k of [0,1])$('w'+k).onchange=e=>{const w=[...S.work];w[k]=e.target.value;if(w[k]&&w[0]<w[1])S.work=w;else toast('Work has to end after it starts');e.target.blur();save()};
+$('am').onchange=e=>{const c=Math.round(parseFloat(e.target.value)*100);if(c>=0){S.am=c;save()}};
 $('theme').onclick=()=>{S.theme=document.documentElement.dataset.theme==='dark'?'light':'dark';save()};
 $('look').onchange=e=>{S.theme=e.target.value;save()};
 $('plan').onchange=e=>{S.plan=e.target.value;save()};
@@ -167,8 +212,10 @@ $('share').onclick=async()=>{const f=backup();if(!navigator.canShare||!navigator
 $('down').onclick=download;$('restore').onclick=()=>$('file').click();
 // Checks every part of a backup before anything is replaced; returns the clean data, or null when it isn't ours
 function readBackup(text){try{const b=JSON.parse(text),d=b.data,n=x=>Number.isFinite(x)&&x>=0;
- if(b.app!=='little-jar'||!d||(d.v||0)>MIGRATIONS.length||!PLANS[d.plan]||!/^\d{4}-\d\d-\d\d$/.test(d.start)||!/^\d\d:\d\d$/.test(d.eve)||!n(d.total)||!d.total||!Array.isArray(d.log)||!d.log.every(e=>e&&n(e.t)&&n(e.c))||!Array.isArray(d.holds)||!d.holds.every(x=>Number.isInteger(x)&&x>=0&&x<14))return null;
- for(let k=d.v||0;k<MIGRATIONS.length;k++)MIGRATIONS[k](d);return Object.assign(fresh(),d,{v:MIGRATIONS.length,timer:null})}catch(e){return null}}
+ if(b.app!=='little-jar'||!d||(d.v||0)>MIGRATIONS.length||!(PLANS[d.plan]||d.plan==='pay')||!/^\d{4}-\d\d-\d\d$/.test(d.start)||!/^\d\d:\d\d$/.test(d.eve)||!n(d.total)||!d.total||!Array.isArray(d.log)||!d.log.every(e=>e&&n(e.t)&&n(e.c))||!Array.isArray(d.holds)||!d.holds.every(x=>Number.isInteger(x)&&x>=0&&x<14))return null;
+ for(let k=d.v||0;k<MIGRATIONS.length;k++)MIGRATIONS[k](d);
+ if(!d.offs||typeof d.offs!=='object'||!Object.entries(d.offs).every(([k,v])=>/^\d{4}-\d\d-\d\d$/.test(k)&&typeof v==='boolean')||!Array.isArray(d.work)||d.work.length!==2||!d.work.every(x=>/^\d\d:\d\d$/.test(x))||!n(d.am))return null;
+ return Object.assign(fresh(),d,{v:MIGRATIONS.length,timer:null})}catch(e){return null}}
 function restore(text){const d=readBackup(text);if(!d)return toast('That doesn\u2019t look like a Little Jar backup');if(confirm('Replace everything here with this backup?')){S=d;save();toast('Backup restored')}}
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(f)restore(await f.text())};
 $('hapt').innerHTML=Feedback.view('');
