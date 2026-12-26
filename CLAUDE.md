@@ -4,7 +4,8 @@ The shared rules in `D:\My Documents\rpret\GitHub\CLAUDE.md` also apply; this fi
 
 ## What this is
 Little Jar: a small personal tracker that spreads a jar over 14 days, with a wait timer. Big app look in leaf
-green, but not a Big app (owner, 2026-12-26): no sync, no tabs, not in the Suite. A single-file web app (PWA): `index.html`, no
+green, but not a Big app (owner, 2026-12-26): no sync, no tabs, not in the Suite. Listed with the Big apps all the same, and in the
+Suite's one-file backup (owner, 2026-12-26): a new storage key would need a change there. A single-file web app (PWA): `index.html`, no
 build step, no server. Started from the kit's PWA starter; the app kit (`claude/kit/mobile/README.md` in the root)
 holds the rules it follows, summarised under "Project rules" so a session with only this repo has them.
 
