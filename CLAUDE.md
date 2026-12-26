@@ -15,7 +15,7 @@ holds the rules it follows, summarised under "Project rules" so a session with o
 - Updates reach people on their next open (network-first `sw.js`), so every push is a release.
 
 ## Version
-`<span class="ver">` in the header and `Guard.version` in `index.html` (also add it to `claude/versioning.md` in the
+`<span class="ver">` in the header and `Guard.version` in `index.html` (also add it to `../claude/versioning.md` in the
 root). Saved data has its own version: `MIGRATIONS.length`.
 
 ## Project rules
